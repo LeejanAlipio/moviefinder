@@ -1,10 +1,4 @@
 export default class TMDBProvider {
-  #apiKey;
-
-  constructor(apiKey) {
-    this.#apiKey = apiKey;
-  }
-
   async getMovie(title) {
     const response = await fetch(`api/try/${title}`);
 
@@ -16,7 +10,18 @@ export default class TMDBProvider {
   }
 
   async getPopularMovies() {
-    const response = fetch('api/popular');
+    const url =
+      'https://api.themoviedb.org/3/movie/popular?language=en-US&page=1';
+    const options = {
+      method: 'GET',
+      headers: {
+        accept: 'application/json',
+        Authorization:
+          'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIzMjE5NWFkYjQxOWFlOGUyMjg0N2MxM2YxMzg3Y2I4MCIsIm5iZiI6MTc5MzU4ODk2OC4yMzgwMDAyLCJzdWIiOiI2YWU3ZmVlODMxYjI2ODEzNDMwODJiYjYiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.Z7f8maGA3d6k8QcmY50VDh3rNSzV0R_TETTmRzfNgYw',
+      },
+    };
+
+    const response = await fetch(url, options);
 
     if (!response.ok) {
       throw new Error(`Movie fetch failed. Status ${response.status}`);
