@@ -1,6 +1,6 @@
 export default class TMDBProvider {
   async getMovie(title) {
-    const url = `https://api.themoviedb.org/3/search/${encodeURIComponent(title)}`;
+    const url = `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(title)}`;
     
     const options = {
       method: 'GET',
