@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cine Find</title>
-    <link rel="stylesheet" href="/src/styles/styles.css">
+    <link rel="stylesheet" href="/src/styles/styles.css" />
   </head>
   <body>
     <header>
@@ -16,7 +16,32 @@
           <li><a href="">Watchlist</a></li>
         </ul>
       </nav>
-      <div class="profile"><img src="/src/assets/profile.svg" alt="Profile"></div>
+      <div class="profile">
+        <img src="./assets/profile.svg" alt="Profile" class="profile-icon" />
+      </div>
     </header>
+    <main>
+      <section class="hero">
+        <div class="hero-header">
+          <p class="hero-about">Curated Film Archive</p>
+          <h2 class="hero-intro">Find your next unforgettable screening</h2>
+        </div>
+        <form action="" id="hero-form">
+          <img
+            src="./assets/search.svg"
+            alt="Search Icon"
+            class="search-icon"
+          />
+          <input
+            type="search"
+            class="search"
+            required
+            placeholder="Search a movie you like..."
+            name="title"
+          />
+          <button type="submit" class="submit-btn">Search</button>
+        </form>
+      </section>
+    </main>
   </body>
 </html>
