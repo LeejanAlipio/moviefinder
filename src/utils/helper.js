@@ -20,6 +20,7 @@ export function createMovieCard(movie) {
   const movieImg = document.createElement('img');
   movieImg.classList.add('movie-img');
   movieImg.src = movie.poster_path;
+  movieImg.alt = movie.title;
 
   const movieDescriptions = document.createElement('div');
   movieDescriptions.classList.add('movie-descriptions');
