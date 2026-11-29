@@ -37,12 +37,14 @@ export default class TMDBProvider {
       throw new Error(`Movie fetch failed. Status ${response.status}`);
     }
 
-    return await response.json();
+    return this.#processMovieData(await response.json());
   }
 
   #processMovieData(data) {
     const { results } = data;
 
-    return { results };
+    return results.map(({poster_path, id, original_language, title, overview, release_date, vote_average}) => ({
+      poster_path: `https://image.tmdb.org/t/p/original/${poster_path}`, id, original_language, title, overview, release_date, vote_average
+    }));
   }
 }
