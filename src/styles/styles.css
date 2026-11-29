@@ -145,6 +145,7 @@ main {
 }
 
 .search {
+  font-size: 18px;
   color: var(--text-sc);
   padding: 5px 0;
   width: 100%;
@@ -206,7 +207,6 @@ main {
   border-bottom-left-radius: 10px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   flex: 1;
 }
 
