@@ -16,7 +16,7 @@ export default class TMDBProvider {
       throw new Error(`Movie fetch failed. Status ${response.status}`);
     }
 
-    return await response.json();
+    return this.#processMovieData(await response.json());
   }
 
   async getPopularMovies() {
@@ -38,5 +38,11 @@ export default class TMDBProvider {
     }
 
     return await response.json();
+  }
+
+  #processMovieData(data) {
+    const { results } = data;
+
+    return { results };
   }
 }
