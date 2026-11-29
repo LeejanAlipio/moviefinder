@@ -40,6 +40,6 @@ export function createMovieCard(movie) {
   addContent(movieCard);
 }
 
-function getPublishedYear(date) {
+export function getPublishedYear(date) {
   return new Date(date).getUTCFullYear();
 }
